@@ -2,6 +2,8 @@
 
 public class <code>CropImageView</code> extends <code>FrameLayout</code>
 
+__TOC__
+
 ==Class Overview==
 
 The Cropper is an image cropping tool. It provides a way to set an image in XML and programmatically, and displays a resizable crop window on top of the image. Calling the method getCroppedImage() will then return the Bitmap marked by the crop window.

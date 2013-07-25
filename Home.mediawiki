@@ -1,4 +1,4 @@
-=Home=
+=Cropper=
 
 public class <code>CropImageView</code> extends <code>FrameLayout</code>
 

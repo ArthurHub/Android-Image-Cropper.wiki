@@ -20,7 +20,7 @@ In the Edmodo app, the Cropper widget will be used when uploading a new profile 
 [[http://i.imgur.com/FQ1lRH9.jpg]]
 
 A CropperSample app is included in this repository to demonstrate the customizable attributes of the cropper and its functionality. 
-[[http://i.imgur.com/3FhsTgf.jpg]]
+[[http://i.imgur.com/3FhsTgfl.jpg]]
 
 ==Usage==
 

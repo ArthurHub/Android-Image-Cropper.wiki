@@ -17,7 +17,6 @@ Furthermore, developers are able to customize the following attributes (both via
 * image resource
 
 In the Edmodo app, the Cropper widget will be used when uploading a new profile picture. The user will be allowed to crop their image after taking a picture with the camera or selecting an image from the gallery.
-[[http://i.imgur.com/FQ1lRH9.jpg]]
 
 A CropperSample app is included in this repository to demonstrate the customizable attributes of the cropper and its functionality. 
 [[http://i.imgur.com/3FhsTgfl.jpg]]

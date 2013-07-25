@@ -66,10 +66,6 @@ protected void onCreate(Bundle savedInstanceState) {
 
 The crop window will reach a minimum size of 40px tall and 40px wide irrelevant of the initial aspect ratio; that is, setting the the aspect ratio to a very high number (e.g. 100,000) will still create a crop window only as wide as the image and 40px tall. 
 
-==Download==
-
-The latest version can be downloaded as a zip and referenced by your application as a library project. 
-
 ==XML Attributes==
 
 {|
@@ -109,4 +105,21 @@ The latest version can be downloaded as a zip and referenced by your application
 |Programmatically sets the X and Y values of the aspect ratio, where the aspect ratio is equivalent to X / Y. Defaults to 1 / 1.
 |}
 
+==Download==
+
+The latest version can be downloaded as a zip and referenced by your application as a library project. 
+
 ==License==
+
+Copyright 2013, Edmodo, Inc. 
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this work except in compliance with the License.
+You may obtain a copy of the License in the LICENSE file, or at:
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+==Contributions=
+
+We'd love for you to participate in the development of our project. Before we can accept your pull request, please sign our Individual Contributor License Agreement. It's a short form that covers our bases and makes sure you're eligible to contribute. Thank you!

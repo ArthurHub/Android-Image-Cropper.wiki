@@ -47,11 +47,11 @@ Note: <code>android:layout_width</code> and <code>android:layout_height</code> w
 
 Alternatively, you can modify attributes programmatically by using provided <code>CropImageView</code> methods: 
 
-```		
-	CropImageView cropImageView = (CropImageView) findViewById(R.id.CropImageView);
-        cropImageView.setAspectRatio(5, 10);
-        cropImageView.setFixedAspectRatio(true);
-        cropImageView.setGuidelines(1);
+```
+CropImageView cropImageView = (CropImageView) findViewById(R.id.CropImageView);
+cropImageView.setAspectRatio(5, 10);
+cropImageView.setFixedAspectRatio(true);
+cropImageView.setGuidelines(1);
 ```
 
 The crop window will reach a minimum size of 40px tall and 40px wide irrelevant of the initial aspect ratio; that is, setting the the aspect ratio to a very high number (e.g. 100,000) will still create a crop window only as wide as the image and 40px tall. 

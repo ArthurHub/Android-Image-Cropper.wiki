@@ -83,7 +83,7 @@ croppedImageView.setImageBitmap(croppedImage);
 |-
 |custom:fixAspectRatio
 |setFixedAspectRatio(boolean)
-|true
+|false
 |Fixes the aspect ratio. If this is turned off, the crop window will reset and default to the size of the image, but with 10% padding on each side. If this is turned on, the crop window will reset and expand as much as possible given the aspect ratio.
 |-
 |custom:aspectRatioX

@@ -56,7 +56,7 @@ cropImageView.setGuidelines(1);
 
 The crop window will reach a minimum size of 40px tall and 40px wide irrelevant of the initial aspect ratio; that is, setting the the aspect ratio to a very high number (e.g. 100,000) will still create a crop window only as wide as the image and 40px tall. 
 
-To retrieve the image contained within the Cropper window, use the provided method getCroppedImage() to retrieve a Bitmap of the cropped image. 
+To retrieve the image contained within the Cropper window, use the provided method <code>getCroppedImage()</code> to retrieve a Bitmap of the cropped image. 
 ```
 croppedImage = cropImageView.getCroppedImage();
 ImageView croppedImageView = (ImageView) findViewById(R.id.croppedImageView);

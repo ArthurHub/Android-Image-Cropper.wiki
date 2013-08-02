@@ -58,7 +58,7 @@ cropImageView.setGuidelines(1);
 
 The crop window will reach a minimum size of 40px tall and 40px wide irrelevant of the initial aspect ratio; that is, setting the the aspect ratio to a very high number (e.g. 100,000) will still create a crop window only as wide as the image and 40px tall. 
 
-To rotate the image, call <code>rotateImage(int degrees)</code>, where degrees is a value between 0 and 360. The Cropper will automatically scale the image to fit current boundaries and save the rotation state upon reloading the activity. 
+To rotate the image clockwise, call <code>rotateImage(int degrees)</code>, where degrees is a value between 0 and 360. The Cropper will automatically scale the image to fit current boundaries and save the rotation state upon reloading the activity. 
 ```
 cropImageView.rotateImage(90);
 ```
@@ -107,6 +107,11 @@ croppedImageView.setImageBitmap(croppedImage);
 |setAspectRatio(int X, int Y)
 |1, 1
 |Programmatically sets the X and Y values of the aspect ratio, where the aspect ratio is equivalent to X / Y. Defaults to 1 / 1.
+|-
+|
+|rotateImage(int degrees)
+|0
+|Programmatically rotates the image by X number of degrees clockwise. Handles multiple rotations and rotations greater than 360 degrees.
 |}
 
 ==Download==

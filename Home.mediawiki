@@ -14,6 +14,8 @@ Furthermore, developers are able to customize the following attributes (both via
 * aspect ratio (if the aspect ratio is fixed)
 * image resource
 
+A public method to rotate the image by a specified number of degrees is also included, by calling <code>rotateImage()</code>. 
+
 A CropperSample app is included in this repository to demonstrate the customizable attributes of the cropper and its functionality. 
 [[http://i.imgur.com/3FhsTgfl.jpg]]
 
@@ -55,6 +57,11 @@ cropImageView.setGuidelines(1);
 ```
 
 The crop window will reach a minimum size of 40px tall and 40px wide irrelevant of the initial aspect ratio; that is, setting the the aspect ratio to a very high number (e.g. 100,000) will still create a crop window only as wide as the image and 40px tall. 
+
+To rotate the image, call <code>rotateImage(int degrees)</code>, where degrees is a value between 0 and 360. The Cropper will automatically scale the image to fit current boundaries and save the rotation state upon reloading the activity. 
+```
+cropImageView.rotateImage(90);
+```
 
 To retrieve the image contained within the Cropper window, use the provided method <code>getCroppedImage()</code> to retrieve a Bitmap of the cropped image. 
 ```

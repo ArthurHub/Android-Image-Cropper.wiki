@@ -35,8 +35,6 @@ A CropperSample app is included in this repository to demonstrate the customizab
 
 ==Usage==
 
-Add the Cropper as an Android Library Project to your project by selecting <code>Project</code> > <code>Preferences</code> > <code>Android</code> > <code>Libraries</code>, clicking on "Add...", and selecting the Cropper library. 
-
 To add the Cropper to your application, specify <code>com.edmodo.cropper.CropImageView</code> in your layout XML. Be sure to include <code>xmlns:custom="http://schemas.android.com/apk/res-auto"</code> in your Cropper if you are setting any of the custom Cropper attributes. 
 
 ```

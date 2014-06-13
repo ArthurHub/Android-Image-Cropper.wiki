@@ -6,8 +6,9 @@ __TOC__
 
 ==Installation==
 
-**build.gradle**
+Edit build.gradle
 
+```
 	repositories {
 		mavenCentral()
 	}
@@ -15,6 +16,7 @@ __TOC__
 	dependencies {
 	  compile 'com.edmodo:cropper:1.0.1'
 	}
+```
 
 ==Class Overview==
 

@@ -4,6 +4,18 @@ public class <code>CropImageView</code> extends <code>FrameLayout</code>
 
 __TOC__
 
+==Installation==
+
+**build.gradle**
+
+	repositories {
+		mavenCentral()
+	}
+
+	dependencies {
+	  compile 'com.edmodo:cropper:1.0.1'
+	}
+
 ==Class Overview==
 
 The Cropper is an image cropping tool. It provides a way to set an image in XML or programmatically, and displays a resizable crop window on top of the image. Calling the method <code>getCroppedImage()</code> will then return the Bitmap marked by the crop window.

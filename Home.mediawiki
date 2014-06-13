@@ -6,7 +6,7 @@ __TOC__
 
 ==Installation==
 
-Edit build.gradle
+Edit <code>build.gradle</code>
 
 ```
 	repositories {

@@ -14,7 +14,7 @@ Edit <code>build.gradle</code>
 	}
 
 	dependencies {
-	  compile 'com.edmodo:cropper:1.0.1'
+	  compile 'com.theartofdev.edmodo:android-image-cropper:1.1.+'
 	}
 ```
 

@@ -1,148 +1,72 @@
-=Cropper=
+# Android Image Cropper
+public class `CropImageView` extends `FrameLayout`.
 
-public class <code>CropImageView</code> extends <code>FrameLayout</code>
+## Gradle
+`compile 'com.theartofdev.edmodo:android-image-cropper:1.2.+'`
 
-__TOC__
-
-==Installation==
-
-Edit <code>build.gradle</code>
-
-```
-	repositories {
-		mavenCentral()
-	}
-
-	dependencies {
-	  compile 'com.theartofdev.edmodo:android-image-cropper:1.1.+'
-	}
-```
-
-==Class Overview==
-
-The Cropper is an image cropping tool. It provides a way to set an image in XML or programmatically, and displays a resizable crop window on top of the image. Calling the method <code>getCroppedImage()</code> will then return the Bitmap marked by the crop window.
-
-Developers can customize the following attributes (both via XML and programmatically):
-* appearance of guidelines in the crop window
-* whether the aspect ratio is fixed or not
-* aspect ratio (if the aspect ratio is fixed)
-* image resource
-
-A public method to rotate the image by a specified number of degrees is also included. This can be used to provide the user with an option to fix the image orientation should Android miscalculate the intended orientation.
-
-A CropperSample app is included in this repository to demonstrate the customizable attributes of the cropper and its functionality. 
-[[http://i.imgur.com/3FhsTgfl.jpg]]
-
-==Usage==
-
-To add the Cropper to your application, specify <code>com.edmodo.cropper.CropImageView</code> in your layout XML. Be sure to include <code>xmlns:custom="http://schemas.android.com/apk/res-auto"</code> in your Cropper if you are setting any of the custom Cropper attributes. 
-
-```
-<com.edmodo.cropper.CropImageView 
+## Usage
+Add `com.theartofdev.edmodo.cropper.CropImageView` in your layout XML.
+```xml
+<com.theartofdev.edmodo.cropper.CropImageView
     xmlns:custom="http://schemas.android.com/apk/res-auto"
     android:id="@+id/CropImageView"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content" />
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    custom:cropScaleType="fitCenter"
+    custom:cropShowGuidelines="onTouch"
+    custom:cropFixAspectRatio="true"
+    custom:cropShape="oval"/>
 ```
 
-Add customizable attributes with the alias <code>custom:</code> followed by the attribute name and value. 
-
-```
-<com.edmodo.cropper.CropImageView 
-    xmlns:custom="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/CropImageView"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    custom:aspectRatioX="5"
-    custom:showGuidelines="onTouch" />
-```
-
-Note: <code>android:layout_width</code> and <code>android:layout_height</code> will set the FrameLayout of the Cropper, but not the image itself. However, the Cropper is built to automatically resize the given image within the FrameLayout according to <code>ImageView.ScaleType.CENTER_INSIDE</code>. If the original image dimensions are smaller than the FrameLayout both in width and height, it will center itself in the frame without any re-sizing. 
-
-Alternatively, you can modify attributes programmatically by using provided <code>CropImageView</code> methods: 
-
-```
+You can, alternatively, modify attributes programmatically by `CropImageView` methods:
+```java
 CropImageView cropImageView = (CropImageView) findViewById(R.id.CropImageView);
 cropImageView.setAspectRatio(5, 10);
 cropImageView.setFixedAspectRatio(true);
 cropImageView.setGuidelines(1);
+cropImageView.setCropShape(CropImageView.CropShape.OVAL);
+cropImageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
 ```
 
-The crop window will reach a minimum size of 40px tall and 40px wide irrelevant of the initial aspect ratio; that is, setting the the aspect ratio to a very high number (e.g. 100,000) will still create a crop window only as wide as the image and 40px tall. 
+#### Setting image to crop
+To set image to crop using existing bitmap use `setImageBitmap(myBitmap)` or `setImageBitmap(myBitmap, exif)` to rotate the image correctly.
+To set image to crop using Android URI (receiving from image picker) use `setImageUri(imageUri)`, it will automatically read image exif data to rotate it.
+```
+cropImageView.setImageBitmap(myBitmap, exif);
+cropImageView.setImageUri(imageUri);
+```
 
-To rotate the image clockwise, call <code>rotateImage(int degrees)</code>, where degrees is a value between 0 and 360. The Cropper will automatically scale the image to fit current boundaries and save the rotation state upon reloading the activity. 
+#### Retrieving cropped image
+To retrieve the crop rectangle of the crop window use `getActualCropRect()` or to retrieve image contained within the crop window use `getCroppedImage()`.
+If the image was loaded using URI you can specific required size so the cropped image will be sampled to match the size.
+```
+Rect rect = cropImageView.getActualCropRect();
+Bitmap bitmap = cropImageView.getCroppedImage();
+Bitmap bitmap = cropImageView.getCroppedImage(500,500);
+```
+
+#### Rotate
+To rotate the image clockwise, call `rotateImage(int degrees)`, where degrees is a value between 0 and 360. The widget will automatically scale the image to fit current boundaries.
 ```
 cropImageView.rotateImage(90);
 ```
 
-To retrieve the image contained within the Cropper window, use the provided method <code>getCroppedImage()</code> to retrieve a Bitmap of the cropped image. 
-```
-croppedImage = cropImageView.getCroppedImage();
-ImageView croppedImageView = (ImageView) findViewById(R.id.croppedImageView);
-croppedImageView.setImageBitmap(croppedImage);
-```
+#### Size
+Note: `android:layout_width` and `android:layout_height` will set the FrameLayout of the crop widget, but not the image itself. However, the widget is built to automatically resize the given image within the FrameLayout according to `ImageView.ScaleType.CENTER_INSIDE` or `ImageView.ScaleType.FIT_CENTER`. If the original image dimensions are smaller than the FrameLayout both in width and height, it will center itself in the frame without any re-sizing or fit the available size preserving image ratio.
 
-==XML Attributes==
+## Attributes and Methods
+### custom:cropImageResource - setImageResource(int redId)
+Sets the bitmap of the imageView by taking in an image ID or reference. If no ID is entered, Cropper will simply display nothing.
 
-{|
-! Attribute Name
-! Related Method
-! Default Value
-! Description
-|-
-|custom:imageResource
-|setImageResource(int resId)
-|0
-|Sets the bitmap of the imageView by taking in an image ID or reference. If no ID is entered, Cropper will simply display nothing. 
-|-
-|custom:guidelines
-|setGuidelines(integer)
-|1
-|Sets whether the guidelines within the crop window will be displayed. Setting the XML value "off" corresponds to an integer value of 0, indicating no guidelines will be displayed. Setting the XML value "onTouch" corresponds to an integer value of 1, indicating guidelines will be displayed when the cropWindow is touched. Setting the XML value "on" corresponds to an integer value of 2, indicating guidelines will always be displayed. Setting an integer value outside of 0-2 will cause a NullPointerException.
-|-
-|custom:fixAspectRatio
-|setFixedAspectRatio(boolean)
-|false
-|Fixes the aspect ratio. If this is turned off, the crop window will reset and default to the size of the image, but with 10% padding on each side. If this is turned on, the crop window will reset and expand as much as possible given the aspect ratio.
-|-
-|custom:aspectRatioX
-|See setAspectRatio()
-|1
-|Sets the X value of the aspect ratio, where the aspect ratio is equivalent to X / Y. Defaults to 1 / 1.
-|-
-|custom:aspectRatioY
-|See setAspectRatio()
-|1
-|Sets the Y value of the aspect ratio, where the aspect ratio is equivalent to X / Y. Defaults to 1 / 1.
-|-
-|
-|setAspectRatio(int X, int Y)
-|1, 1
-|Programmatically sets the X and Y values of the aspect ratio, where the aspect ratio is equivalent to X / Y. Defaults to 1 / 1.
-|-
-|
-|rotateImage(int degrees)
-|0
-|Programmatically rotates the image by X number of degrees clockwise. Handles multiple rotations and rotations greater than 360 degrees.
-|}
+### custom:cropGuidelines - setGuidelines(int guidelines)
+Sets whether the guidelines within the crop window will be displayed. Setting the XML value "off" corresponds to an integer value of 0, indicating no guidelines will be displayed. Setting the XML value "onTouch" corresponds to an integer value of 1, indicating guidelines will be displayed when the cropWindow is touched. Setting the XML value "on" corresponds to an integer value of 2, indicating guidelines will always be displayed. Setting an integer value outside of 0-2 will cause a NullPointerException.
 
-==Download==
+### custom:cropFixAspectRatio - setFixedAspectRatio(boolean fixAspectRatio)
+Fixes the aspect ratio. If this is turned off, the crop window will reset and default to the size of the image, but with 10% padding on each side. If this is turned on, the crop window will reset and expand as much as possible given the aspect ratio.
 
-The latest version can be downloaded as a zip and referenced by your application as a library project. 
+### custom:cropAspectRatioX - setAspectRatio(int X, int Y)
+Sets the X value of the aspect ratio, where the aspect ratio is equivalent to X / Y. Defaults to 1 / 1.
 
-==License==
-
-Copyright 2013, Edmodo, Inc. 
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this work except in compliance with the License.
-You may obtain a copy of the License in the LICENSE file, or at:
-
-[[http://www.apache.org/licenses/LICENSE-2.0]]
-
-Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
-
-==Contributions==
-
-We'd love for you to participate in the development of our project. Before we can accept your pull request, please sign our Individual Contributor License Agreement. It's a short form that covers our bases and makes sure you're eligible to contribute. Thank you!
-
-[[http://goo.gl/gfj6Mb]]
+### custom:cropAspectRatioY - setAspectRatio(int X, int Y)
+Sets the Y value of the aspect ratio, where the aspect ratio is equivalent to X / Y. Defaults to 1 / 1.

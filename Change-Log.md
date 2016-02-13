@@ -1,3 +1,9 @@
+*1.2.1 (beta)*
+
+ * Fix crop window resize bug with fixed aspect ratio
+ * Add `getRotatedDegrees()` to get how much the image was rotated during cropping
+ * Add `setCropRect(Rect)` to set initial cropping window location and size to specific window on the image.
+
 *1.2.0 (beta)*
 
 Due too large changes in the internals please consider this a **beta** release, if you use it be sure to test is thoroughly and report any bugs you find (report no bugs will also be awesome) or use 1.1.0 until I feel 1.2.* is stable enough.

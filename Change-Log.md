@@ -1,3 +1,8 @@
+*1.2.2 (beta)*
+ * Fix `setShowCropOverlay(boolean)` not working properly.
+ * Fix crop window bounds issue when cropping image is too small relative to min/max bounds with fixed aspect ratio.
+ * Fix crop window reset on on-screen keyboard show/hide.
+
 *1.2.1 (beta)*
 
  * Fix crop window resize bug with fixed aspect ratio

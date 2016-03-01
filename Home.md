@@ -14,7 +14,7 @@ Add `com.theartofdev.edmodo.cropper.CropImageView` in your layout XML.
     android:layout_height="0dp"
     android:layout_weight="1"
     custom:cropScaleType="fitCenter"
-    custom:cropShowGuidelines="onTouch"
+    custom:cropGuidelines="onTouch"
     custom:cropFixAspectRatio="true"
     custom:cropShape="oval"/>
 ```

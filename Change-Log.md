@@ -1,3 +1,8 @@
+*1.2.3*
+ * Fix `getActualCropRect` to adjust by sampling size for images loaded from URI.
+ * Fix crop window size bounded with fixed aspect ratio and move of a single edge.
+ * Added `CropImageHelper` class to simplify cropping image work.
+
 *1.2.2 (beta)*
  * Fix `setShowCropOverlay(boolean)` not working properly.
  * Fix crop window bounds issue when cropping image is too small relative to min/max bounds with fixed aspect ratio.

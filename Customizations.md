@@ -1,0 +1,4 @@
+- Cropping window aspect ratio: Free, 1:1, 4:3, 16:9 or Custom.
+- Guidelines appearance: Off / Always On / Show on Toch.
+- Cropping window Border line, border corner and guidelines thickness and color.
+- Cropping background color.

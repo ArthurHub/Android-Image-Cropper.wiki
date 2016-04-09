@@ -1,3 +1,6 @@
+*1.2.5*
+ * Fix off-by-1 error in cropping rectangle, double verify width == height for 1:1 fixed aspect ratio.
+
 *1.2.4*
  * add fallback in crop to use `BitmapFactory` when `BitmapRegionDecoder` fails
 

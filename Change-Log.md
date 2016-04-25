@@ -1,3 +1,20 @@
+*2.0.0* (Beta)
+- **Auto-zoom**: zoom-in when crop window takes less than 50% of the image, zoom-out when more than 65%.
+- Handle cropping of non-straight angles rotations for URI loaded images.
+- Improve performance for image rotation.
+- Improve performance for rotation due to exif orientation data.
+- Improve performance for orientation change.
+- Preserve crop window on rotations for straight angles - 90/180/270.
+- Preserve crop window on orientation change.
+- Handle max allowed texture size on device by down-sampling to be within the limit.
+- API breaking changes:
+ - Renamed `CropImageHelper` to `CropImage`
+ - Removed `getActualCropRect()` and `getActualCropRectNoRotation()`, replaced by 'getCropPoints()' and 'getCropRect()'.
+ - Moved to custom `CropImageView.ScaleType` for 'setScaleType()'
+ - Removed `CropShape` from `getCroppedImage` API, added `CropImage.toOvalBitmap`.
+- Known issues:
+ - Boundaries and orientation change for non-straight angle rotation of images.
+
 *1.2.5*
  * Fix off-by-1 error in cropping rectangle, double verify width == height for 1:1 fixed aspect ratio.
 

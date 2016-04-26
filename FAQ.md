@@ -1,0 +1,13 @@
+**How to start the crop rectangle to completely fit the image?**  
+Use `cropInitialCropWindowPaddingRatio` attribute and set it to 0.
+
+**How can I set crop shape to square/circle?**  
+Set `cropFixAspectRatio` attribute to `true` and `cropAspectRatioX`, `cropAspectRatioY` to `1`.
+
+**Why is the cropped image rectangular when I used oval crop shape?**  
+The resulting cropped image is always rectangular simply because bitmaps are.  
+Usually the oval shape is created during rendering of the image, there are many [solutions](https://github.com/hdodenhof/CircleImageView) for it.  
+But if you do want the resulting image pixels to reflect the oval shape you can use `CropImage.toOvalBitmap(Bitmap)` helper method that does exactly that.
+
+**Why is the cropped image in not the exact size I specified to `getCroppedImage(int reqWidth, int reqHeight)`**  
+The requested width/height is an optimization to down-sample the cropped part to specific size, it may and probably will not be the exact size, see [Loading Large Bitmaps Efficiently](http://developer.android.com/training/displaying-bitmaps/load-bitmap.html).

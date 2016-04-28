@@ -1,3 +1,6 @@
+*2.0.1* (Beta)
+- Fix counter clockwise rotation resulting in negative degrees (#54).
+
 *2.0.0* (Beta)
 - **Auto-zoom**: zoom-in when crop window takes less than 50% of the image, zoom-out when more than 65%.
 - Handle cropping of non-straight angles rotations for URI loaded images.

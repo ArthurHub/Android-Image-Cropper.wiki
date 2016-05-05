@@ -1,3 +1,9 @@
+*2.1.1*
+- Built-in `CropImageActivity` for quick start and common scenarios.
+- Save cropped image to Uri API `saveCroppedImageAsync(Uri)`.
+- Handle possible out-of-memory in image load by down-sampling until succeed.
+- Minor fixes.
+
 *2.0.1* (Beta)
 - Fix counter clockwise rotation resulting in negative degrees (#54).
 

@@ -1,4 +1,5 @@
 ### Usage
+- [[Using built-in CropImageActivity.|Using built-in CropImageActivity]]
 - [[Using CropImageView in own Activity.|Using CropImageView in own Activity]]
 - [[FAQ.|FAQ]]
 

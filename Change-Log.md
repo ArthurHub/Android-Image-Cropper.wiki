@@ -1,3 +1,6 @@
+*2.1.2*
+- Minor fixes.
+
 *2.1.1*
 - Built-in `CropImageActivity` for quick start and common scenarios.
 - Save cropped image to Uri API `saveCroppedImageAsync(Uri)`.

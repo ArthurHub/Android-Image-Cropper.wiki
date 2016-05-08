@@ -9,5 +9,11 @@ The resulting cropped image is always rectangular simply because bitmaps are.
 Usually the oval shape is created during rendering of the image, there are many [solutions](https://github.com/hdodenhof/CircleImageView) for it.  
 But if you do want the resulting image pixels to reflect the oval shape you can use `CropImage.toOvalBitmap(Bitmap)` helper method that does exactly that.
 
+**Why there are no buttons on `CropImageActivity`?**  
+If your main theme has `NoActionBar` then you need to specify on the activity to use theme with action bar
+```xml
+<activity android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
+    android:theme="@style/Base.Theme.AppCompat" />
+```
 **Why is the cropped image in not the exact size I specified to `getCroppedImage(int reqWidth, int reqHeight)`**  
 The requested width/height is an optimization to down-sample the cropped part to specific size, it may and probably will not be the exact size, see [Loading Large Bitmaps Efficiently](http://developer.android.com/training/displaying-bitmaps/load-bitmap.html).

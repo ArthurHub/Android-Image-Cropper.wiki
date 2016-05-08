@@ -3,8 +3,8 @@
 - [[Using CropImageView in own Activity.|Using CropImageView in own Activity]]
 - [[FAQ.|FAQ]]
 
-### Customizations
-- [[How to customize the appearance and functionality to your scenario.|Customizations]]
+### Customization's
+- [[Visual Customization.|Visual Customization]]
 
 ### Change Log
 - [[Full change-log of the library.|Change Log]]

@@ -1,6 +1,9 @@
 ### Usage
 - [[Using built-in CropImageActivity.|Using built-in CropImageActivity]]
 - [[Using CropImageView in own Activity.|Using CropImageView in own Activity]]
+- [[Set initial crop window rectangle.|Set initial crop window rectangle]]
+- [[Limiting cropped image size by sampling.|Limiting cropped image size by sampling]]
+- [[Override loading progress UI.|Override loading progress UI]]
 - [[FAQ.|FAQ]]
 
 ### Customization's

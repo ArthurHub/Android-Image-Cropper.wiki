@@ -1,3 +1,7 @@
+*2.1.3*
+- add `noOutputImage` option for crop image activity.
+- add more customization to crop image activity.
+
 *2.1.2*
 - Minor fixes.
 

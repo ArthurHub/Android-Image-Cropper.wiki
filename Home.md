@@ -1,12 +1,14 @@
 ### Start
-- [[Using built-in CropImageActivity.|Using built-in CropImageActivity]]
-- [[Using CropImageView in own Activity.|Using CropImageView in own Activity]]
-- [[FAQ.|FAQ]]
+- [[Using built-in Crop Image Activity.|Using built-in CropImageActivity]]
+- [[Using Crop Image View in your custom Activity.|Using CropImageView in own Activity]]
 
 ### Usage
+- [[Pick image from cropping from Camera or Galery.|Pick image from cropping from Camera or Galery]]
 - [[Set initial crop window rectangle.|Set initial crop window rectangle]]
+- [[Limit cropped image result min/max size.|Limit cropped image result min/max size]]
 - [[Limiting cropped image size by sampling.|Limiting cropped image size by sampling]]
 - [[Override loading progress UI.|Override loading progress UI]]
+- [[FAQ.|FAQ]]
 
 ### Customization's
 - [[Visual Customization.|Visual Customization]]

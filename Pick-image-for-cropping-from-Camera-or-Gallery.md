@@ -12,7 +12,11 @@ public void onSelectImageClick(View view) {
 ### Handle pick image activity result
 The result of pick image activity is returned in `onActivityResult` method for the activity that started it.  
 To retrieve the picked image uri use `CropImage.getPickImageResultUri` that will handle if the user used Camera or Gallery activity.  
-Some Gallery activities may use external storage to pass the picked image that will require `Manifest.permission.READ_EXTERNAL_STORAGE` permissions that starting from Android Marshmallow (SDK version 23) you need to request at runtime. Because not all activities require external storage it is best to first check it using `CropImage.isReadExternalStoragePermissionsRequired`.
+Some Gallery activities may use external storage to pass the picked image so will require `READ_EXTERNAL_STORAGE` permissions to read it. For pre-Marshmallow (SDK 23) you need to request the permissions in the manifest:
+```xml
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+```
+Starting from Marshmallow you need to request it at runtime. Because not all activities require external storage it is best to first check it using `CropImage.isReadExternalStoragePermissionsRequired` so only to request it if-and-only-if it is required. Calling `requestPermissions` method will request the permission from the user asynchroniusly so startnig of the crop activity is posponed to `onRequestPermissionsResult`.
 ```java
 @Override
 @SuppressLint("NewApi")
@@ -36,8 +40,9 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 }
 ```
 
-### Handle permissions result *(API >= 23)*
-
+### Handle permissions result *(SDK >= 23)*
+Result of permissions request is returned in `onRequestPermissionsResult` method, if the permissions were graned you can start the crop activity, otherwise you cannot read the picked image so you need to cancel it gracefully.  
+The permission request was shown right after the user picked the image for cropping so it is obvious why the app required the permissions, no special dialog is required in that case, IMHO.
 ```java
 public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
   if (mCropImageUri != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -50,7 +55,7 @@ public void onRequestPermissionsResult(int requestCode, String permissions[], in
 ```
 
 ### Start image crop activity
-
+Finally you can start the crop activity, be it the built-in `CropImageActivity` or you custom activity using `CropImageView`.
 ```java
 private void startCropImageActivity(Uri imageUri) {
   CropImage.activity(imageUri)

@@ -37,7 +37,7 @@
  cropImageView.getCroppedImageAsync();
  ```
 
-You can, alternatively, modify attributes programmatically by `CropImageView` methods:
+#### You can modify programmatically by `CropImageView` methods:
 ```java
 CropImageView cropImageView = (CropImageView) findViewById(R.id.cropImageView);
 cropImageView.setAspectRatio(5, 10);

@@ -1,3 +1,8 @@
+*2.1.4*
+- Support for requesting CAMERA permission for android M when CAMERA is requested in the manifest.
+- Add `pick_image_intent_chooser_title` for changing and localizing pick image chooser title (thx maksymkhar).
+- NPE when clicking crop twice fast (thx Jesse).
+
 *2.1.3*
 - add `noOutputImage` option for crop image activity.
 - add more customization to crop image activity.

@@ -48,7 +48,9 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ```
 
 ### Handle permissions result *(SDK >= 23)*
-Result of permissions request is returned in `onRequestPermissionsResult` method, if the permissions were granted you can start the crop activity, otherwise you cannot read the picked image so you need to cancel it gracefully.  
+Result of permissions request is returned in `onRequestPermissionsResult` method.  
+If the required permissions are not granted you can cancel gracefully or present an explanation dialog and request the permissions again, it either case you cannot continue.  
+For camera capture permissions you can start the pick image chooser activity, and the crop activity for external storage permissions.  
 The permission request was shown right after the user picked the image for cropping so it is obvious why the app required the permissions, no special dialog is required in that case, IMHO.
 ```java
 public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {

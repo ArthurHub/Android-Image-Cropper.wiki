@@ -2,10 +2,17 @@
 
 ### Start pick image chooser
 Create "chooser" intent using `Intent.createChooser` that will contains all the available Camera (`MediaStore.ACTION_IMAGE_CAPTURE`) and Gallery (`Intent.ACTION_GET_CONTENT`) activities on the device.  
-Your can start the activity quickly by `CropImage.startPickImageActivity`, get the chooser intent using `CropImage.getPickImageChooserIntent` or create the intent yourself possible seperating camera and gallery intents.
+Your can start the activity quickly by `CropImage.startPickImageActivity`, get the chooser intent using `CropImage.getPickImageChooserIntent` or create the intent yourself possible separating camera and gallery intents.
+
+There is an edge scenario starting with Marshmallow that if the app requests `<uses-permission android:name="android.permission.CAMERA"/>` in the manifests it must explicitly request them in runtime to be able to use the `MediaStore.ACTION_IMAGE_CAPTURE` action intent, otherwise selecting camera in the chooser won't work. So first a check is done to see if explicit camera permission is required.  
+From UX perspective it may be better, in this scenario, to separate capture image by camera and pick image from gallery to different UI triggers (buttons).
 ```java
 public void onSelectImageClick(View view) {
-  CropImage.startPickImageActivity(this);
+  if (CropImage.isExplicitCameraPermissionRequired(this)) {
+    requestPermissions(new String[]{Manifest.permission.CAMERA}, CropImage.CAMERA_CAPTURE_PERMISSIONS_REQUEST_CODE);
+  } else {
+    CropImage.startPickImageActivity(this);
+  }
 }
 ```
 
@@ -16,7 +23,7 @@ Some Gallery activities may use external storage to pass the picked image so wil
 ```xml
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
 ```
-Starting from Marshmallow you need to request it at runtime. Because not all activities require external storage it is best to first check it using `CropImage.isReadExternalStoragePermissionsRequired` so only to request it if-and-only-if it is required. Calling `requestPermissions` method will request the permission from the user asynchroniusly so startnig of the crop activity is posponed to `onRequestPermissionsResult`.
+Starting from Marshmallow you need to request it at runtime. Because not all activities require external storage it is best to first check it using `CropImage.isReadExternalStoragePermissionsRequired` so only to request it if-and-only-if it is required. Calling `requestPermissions` method will request the permission from the user asynchronously so starting of the crop activity is postponed to `onRequestPermissionsResult`.
 ```java
 @Override
 @SuppressLint("NewApi")
@@ -31,7 +38,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
       // request permissions and handle the result in onRequestPermissionsResult()
       requirePermissions = true;
       mCropImageUri = imageUri;
-      requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 0);
+      requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE);
     } else {
       // no permissions required or already grunted, can start crop image activity
       startCropImageActivity(imageUri);
@@ -41,10 +48,17 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ```
 
 ### Handle permissions result *(SDK >= 23)*
-Result of permissions request is returned in `onRequestPermissionsResult` method, if the permissions were graned you can start the crop activity, otherwise you cannot read the picked image so you need to cancel it gracefully.  
+Result of permissions request is returned in `onRequestPermissionsResult` method, if the permissions were granted you can start the crop activity, otherwise you cannot read the picked image so you need to cancel it gracefully.  
 The permission request was shown right after the user picked the image for cropping so it is obvious why the app required the permissions, no special dialog is required in that case, IMHO.
 ```java
 public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+  if (requestCode == CropImage.CAMERA_CAPTURE_PERMISSIONS_REQUEST_CODE) {
+    if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+      CropImage.startPickImageActivity(this);
+    } else {
+      Toast.makeText(this, "Cancelling, required permissions are not granted", Toast.LENGTH_LONG).show();
+    }
+  }
   if (mCropImageUri != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
     // required permissions granted, start crop image activity
     startCropImageActivity(mCropImageUri);

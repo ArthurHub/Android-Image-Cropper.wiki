@@ -20,5 +20,9 @@ If your main theme has `NoActionBar` then you need to specify on the activity to
 If you request `<uses-permission android:name="android.permission.CAMERA"/>` permission in the manifest then you must explicitly request `Manifest.permission.CAMERA` permissions at runtime.  
 See [["Pick image for cropping from Camera or Gallery"|Pick image for cropping from Camera or Gallery]] for sample code and [this issue](https://github.com/ArthurHub/Android-Image-Cropper/issues/71) for more details.
 
+**Starting `CropImageActivity` from fragment doesn't return result to `onActivityResult`**  
+Make sure you call `start(Context, Fragment)` overload and `super` you you override the `onActivityResult` in the activity.  
+See [["Using built-in Crop Image Activity"|Using built-in CropImageActivity]].
+
 **Why is the cropped image in not the exact size I specified to `getCroppedImage(int reqWidth, int reqHeight)`**  
 The requested width/height is an optimization to down-sample the cropped part to specific size, it may and probably will not be the exact size, see [Loading Large Bitmaps Efficiently](http://developer.android.com/training/displaying-bitmaps/load-bitmap.html).

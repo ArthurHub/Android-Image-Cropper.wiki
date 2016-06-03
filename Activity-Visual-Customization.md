@@ -45,11 +45,13 @@ Override activity title using `crop_image_activity_title` string resource.
 For dynamic title use `.setActivityTitle("Title")` activity builder method.
 
 ### Rotation menu item
-*Default: Enabled, Icon*  
-Override text using `crop_image_menu_rotate_right` string resource.  
-Override icon using `crop_image_menu_rotate_right` drawable resource.  
+*Default: left-hidden, right-shown, 90 degrees, Icons*  
+Override text using `crop_image_menu_rotate_left`/`crop_image_menu_rotate_right` string resource.  
+Override icon using `crop_image_menu_rotate_left`/`crop_image_menu_rotate_right` drawable resource.  
 Modify icon color using `.setActivityMenuIconColor(Color.GREEN)` activity builder method.  
-Hide by using `.setAllowRotation(false)` activity builder method.
+Show counter-clockwise rotation button using `.setAllowCounterRotation(true)` activity builder method.  
+Hide by using `.setAllowRotation(false)` activity builder method.  
+Change rotation degrees by left/right buttons using `.setRotationDegrees(15)` activity builder method.
 
 ### Crop menu item
 *Default: "CROP"* Text  

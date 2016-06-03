@@ -1,3 +1,8 @@
+*2.2.0*
+- Fix non-straight angle rotation handling.
+- Add activity counter-clockwise rotation button (configurable, hidden by default).
+- Add activity rotation degrees configuration (default 90)
+
 *2.1.4*
 - Support for requesting CAMERA permission for android M when CAMERA is requested in the manifest.
 - Add `pick_image_intent_chooser_title` for changing and localizing pick image chooser title (thx maksymkhar).

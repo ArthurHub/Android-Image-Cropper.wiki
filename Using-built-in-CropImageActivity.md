@@ -1,6 +1,6 @@
 1. Include the library
  ```
- compile 'com.theartofdev.edmodo:android-image-cropper:2.1.+'
+ compile 'com.theartofdev.edmodo:android-image-cropper:2.2.+'
  ```
 
 2. Add `CropImageActivity` into your AndroidManifest.xml

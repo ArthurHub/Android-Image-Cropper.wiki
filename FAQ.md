@@ -16,6 +16,9 @@ If your main theme has `NoActionBar` then you need to specify on the activity to
     android:theme="@style/Base.Theme.AppCompat" />
 ```
 
+**How to change pick image chooser title?**  
+Use `pick_image_intent_chooser_title` string resource or `CropImage.getPickImageChooserIntent(context, title, includeDocuments)` intent creation method.
+
 **Selecting camera from pick image chooser doesn't work on Android Marshmallow**  
 If you request `<uses-permission android:name="android.permission.CAMERA"/>` permission in the manifest then you must explicitly request `Manifest.permission.CAMERA` permissions at runtime.  
 See [["Pick image for cropping from Camera or Gallery"|Pick image for cropping from Camera or Gallery]] for sample code and [this issue](https://github.com/ArthurHub/Android-Image-Cropper/issues/71) for more details.

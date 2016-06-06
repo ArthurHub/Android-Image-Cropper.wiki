@@ -1,3 +1,6 @@
+*2.2.1*
+- Fix listeners getting garbage collected bug (thx @TheFinestArtist)
+
 *2.2.0*
 - Fix non-straight angle rotation handling.
 - Add activity counter-clockwise rotation button (configurable, hidden by default).

@@ -1,3 +1,6 @@
+*2.2.2*
+- Fix rotation zooms and changes aspect ratio when fixed aspect ratio is used.
+
 *2.2.1*
 - Fix listeners getting garbage collected bug (thx @TheFinestArtist)
 

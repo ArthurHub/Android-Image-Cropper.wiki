@@ -23,8 +23,9 @@ Use `pick_image_intent_chooser_title` string resource or `CropImage.getPickImage
 If you request `<uses-permission android:name="android.permission.CAMERA"/>` permission in the manifest then you must explicitly request `Manifest.permission.CAMERA` permissions at runtime.  
 See [["Pick image for cropping from Camera or Gallery"|Pick image for cropping from Camera or Gallery]] for sample code and [this issue](https://github.com/ArthurHub/Android-Image-Cropper/issues/71) for more details.
 
-**Starting `CropImageActivity` from fragment doesn't return result to `onActivityResult`**  
-Make sure you call `start(Context, Fragment)` overload and `super` you you override the `onActivityResult` in the activity.  
+**Fragment `onActivityResult` doesn't work**  
+Make sure you call `start(Context, Fragment)` overload.  
+Make sure you call `super` if you override the `onActivityResult` in the activity.  
 See [["Using built-in Crop Image Activity"|Using built-in CropImageActivity]].
 
 **Why is the cropped image in not the exact size I specified to `getCroppedImage(int reqWidth, int reqHeight)`**  

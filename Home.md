@@ -8,11 +8,13 @@
 - [[Limit cropped image result min/max size.|Limit cropped image result min/max size]]
 - [[Limiting cropped image size by sampling.|Limiting cropped image size by sampling]]
 - [[Override loading progress UI.|Override loading progress UI]]
-- [[FAQ.|FAQ]]
 
 ### Customization's
 - [[Visual Customization.|Visual Customization]]
 - [[Activity Visual Customization.|Activity Visual Customization]]
+
+### FAQ
+- [[Frequent questions and common issues.|FAQ]]
 
 ### Change Log
 - [[Change Log.|Change Log]]

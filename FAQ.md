@@ -16,17 +16,17 @@ If your main theme has `NoActionBar` then you need to specify on the activity to
     android:theme="@style/Base.Theme.AppCompat" />
 ```
 
+**Fragment `onActivityResult` doesn't work**  
+Make sure you call `start(Context, Fragment)` overload.  
+Make sure you call `super` if you override the `onActivityResult` in the activity.  
+See [["Using built-in Crop Image Activity"|Using built-in CropImageActivity]].
+
 **How to change pick image chooser title?**  
 Use `pick_image_intent_chooser_title` string resource or `CropImage.getPickImageChooserIntent(context, title, includeDocuments)` intent creation method.
 
 **Selecting camera from pick image chooser doesn't work on Android Marshmallow**  
 If you request `<uses-permission android:name="android.permission.CAMERA"/>` permission in the manifest then you must explicitly request `Manifest.permission.CAMERA` permissions at runtime.  
 See [["Pick image for cropping from Camera or Gallery"|Pick image for cropping from Camera or Gallery]] for sample code and [this issue](https://github.com/ArthurHub/Android-Image-Cropper/issues/71) for more details.
-
-**Fragment `onActivityResult` doesn't work**  
-Make sure you call `start(Context, Fragment)` overload.  
-Make sure you call `super` if you override the `onActivityResult` in the activity.  
-See [["Using built-in Crop Image Activity"|Using built-in CropImageActivity]].
 
 **Why is the cropped image in not the exact size I specified to `getCroppedImage(int reqWidth, int reqHeight)`**  
 The requested width/height is an optimization to down-sample the cropped part to specific size, it may and probably will not be the exact size, see [Loading Large Bitmaps Efficiently](http://developer.android.com/training/displaying-bitmaps/load-bitmap.html).

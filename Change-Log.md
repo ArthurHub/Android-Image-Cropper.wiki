@@ -1,3 +1,6 @@
+*2.2.3*
+- Fix Android state restore overrides state set by client.
+
 *2.2.2*
 - Fix rotation zooms and changes aspect ratio when fixed aspect ratio is used.
 

@@ -61,11 +61,13 @@ public void onRequestPermissionsResult(int requestCode, String permissions[], in
       Toast.makeText(this, "Cancelling, required permissions are not granted", Toast.LENGTH_LONG).show();
     }
   }
-  if (mCropImageUri != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-    // required permissions granted, start crop image activity
-    startCropImageActivity(mCropImageUri);
-  } else {
-    Toast.makeText(this, "Cancelling, required permissions are not granted", Toast.LENGTH_LONG).show();
+  if (requestCode == CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE) {
+    if (mCropImageUri != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+      // required permissions granted, start crop image activity
+      startCropImageActivity(mCropImageUri);
+    } else {
+      Toast.makeText(this, "Cancelling, required permissions are not granted", Toast.LENGTH_LONG).show();
+    }
   }
 }
 ```

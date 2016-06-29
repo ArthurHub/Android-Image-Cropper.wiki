@@ -30,3 +30,12 @@ See [["Pick image for cropping from Camera or Gallery"|Pick image for cropping f
 
 #### Why is the cropped image in not the exact size I specified to `getCroppedImage(int reqWidth, int reqHeight)`
 The requested width/height is an optimization to down-sample the cropped part to specific size, it may and probably will not be the exact size, see [Loading Large Bitmaps Efficiently](http://developer.android.com/training/displaying-bitmaps/load-bitmap.html).
+
+#### Why image captured from Camera is blurred or low quality?
+You are probably using the thumbnail image.  
+You need to set the EXTRA_OUTPUT to a path and camera will save the full image to this path.  
+```java
+Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+Uri outputFileUri = Uri.fromFile(new File(context.getExternalCacheDir().getPath(), "pickImageResult.jpeg"));
+intent.putExtra(MediaStore.EXTRA_OUTPUT, outputFileUri);
+```

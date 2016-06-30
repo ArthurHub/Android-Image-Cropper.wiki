@@ -7,6 +7,7 @@ Your can start the activity quickly by `CropImage.startPickImageActivity`, get t
 There is an edge scenario starting with Marshmallow that if the app requests `<uses-permission android:name="android.permission.CAMERA"/>` in the manifests it must explicitly request them in runtime to be able to use the `MediaStore.ACTION_IMAGE_CAPTURE` action intent, otherwise selecting camera in the chooser won't work. So first a check is done to see if explicit camera permission is required.  
 From UX perspective it may be better, in this scenario, to separate capture image by camera and pick image from gallery to different UI triggers (buttons).
 ```java
+@SuppressLint("NewApi")
 public void onSelectImageClick(View view) {
   if (CropImage.isExplicitCameraPermissionRequired(this)) {
     requestPermissions(new String[]{Manifest.permission.CAMERA}, CropImage.CAMERA_CAPTURE_PERMISSIONS_REQUEST_CODE);
@@ -33,10 +34,8 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
     Uri imageUri = CropImage.getPickImageResultUri(this, data);
 
     // For API >= 23 we need to check specifically that we have permissions to read external storage.
-    boolean requirePermissions = false;
     if (CropImage.isReadExternalStoragePermissionsRequired(this, imageUri)) {
       // request permissions and handle the result in onRequestPermissionsResult()
-      requirePermissions = true;
       mCropImageUri = imageUri;
       requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE);
     } else {

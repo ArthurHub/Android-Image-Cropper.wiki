@@ -81,4 +81,4 @@ private void startCropImageActivity(Uri imageUri) {
 ```
 
 ### External Resources
-* [Android cropping image from camera or gallery](https://theartofdev.com/2015/02/15/android-cropping-image-from-camera-or-gallery/)
+[Android cropping image from camera or gallery](https://theartofdev.com/2015/02/15/android-cropping-image-from-camera-or-gallery/)

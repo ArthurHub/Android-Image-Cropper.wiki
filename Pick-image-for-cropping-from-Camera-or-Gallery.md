@@ -1,5 +1,63 @@
 ![pick image](https://raw.githubusercontent.com/ArthurHub/Android-Image-Cropper/master/art/pick%20image.gif)
 
+##TL;DR
+1. **Add permissions to manifest** 
+ ```xml
+ <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+ <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+ ```
+
+2. **Start pick-image-chooser**
+ ```java
+ public void onSelectImageClick(View view) {
+   CropImage.startPickImageActivity(this);
+ }
+ ```
+
+3. **Handle onActivityResult**
+ ```java
+ @Override
+ @SuppressLint("NewApi")
+ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+   // handle result of pick image chooser
+   if (requestCode == CropImage.PICK_IMAGE_CHOOSER_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+     Uri imageUri = CropImage.getPickImageResultUri(this, data); 
+ 
+     // For API >= 23 we need to check specifically that we have permissions to read external storage.
+     if (CropImage.isReadExternalStoragePermissionsRequired(this, imageUri)) {
+       // request permissions and handle the result in onRequestPermissionsResult()
+       mCropImageUri = imageUri;
+       requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},   CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE); 
+     } else {
+       // no permissions required or already grunted, can start crop image activity
+       startCropImageActivity(imageUri);
+     }
+   }
+ }
+ ```
+
+4. **Handle onRequestPermissionsResult**
+ ```java
+public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+  if (requestCode == CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE) {
+    if (mCropImageUri != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+      // required permissions granted, start crop image activity
+      startCropImageActivity(mCropImageUri);
+    } else {
+      Toast.makeText(this, "Cancelling, required permissions are not granted", Toast.LENGTH_LONG).show();
+    }
+  }
+}
+ ```
+
+5. **Start Crop Image Activity** 
+ ```java
+ private void startCropImageActivity(Uri imageUri) {
+   CropImage.activity(imageUri)
+     .start(this);
+ }
+ ```
+
 ### Start pick image chooser
 Create "chooser" intent using `Intent.createChooser` that will contains all the available Camera (`MediaStore.ACTION_IMAGE_CAPTURE`) and Gallery (`Intent.ACTION_GET_CONTENT`) activities on the device.  
 Your can start the activity quickly by `CropImage.startPickImageActivity`, get the chooser intent using `CropImage.getPickImageChooserIntent` or create the intent yourself possible separating camera and gallery intents.

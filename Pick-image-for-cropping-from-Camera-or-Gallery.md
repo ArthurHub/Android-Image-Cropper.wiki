@@ -7,14 +7,20 @@
  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
  ```
 
-2. **Start pick-image-chooser**
+2. **Add CropImageActivity to manifest**
+ ```xml
+ <activity android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
+   android:theme="@style/Base.Theme.AppCompat"/> <!-- optional (needed if default theme has no action bar) -->
+ ```
+
+3. **Start pick-image-chooser**
  ```java
  public void onSelectImageClick(View view) {
    CropImage.startPickImageActivity(this);
  }
  ```
 
-3. **Handle onActivityResult**
+4. **Handle onActivityResult**
  ```java
  @Override
  @SuppressLint("NewApi")
@@ -36,7 +42,7 @@
  }
  ```
 
-4. **Handle onRequestPermissionsResult**
+5. **Handle onRequestPermissionsResult**
  ```java
 public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
   if (requestCode == CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE) {
@@ -50,7 +56,7 @@ public void onRequestPermissionsResult(int requestCode, String permissions[], in
 }
  ```
 
-5. **Start Crop Image Activity** 
+6. **Start Crop Image Activity** 
  ```java
  private void startCropImageActivity(Uri imageUri) {
    CropImage.activity(imageUri)

@@ -1,3 +1,6 @@
+*2.3.1*
+- Fix image picker for xiaomi and huawei phones (thx @nicolabeghin)
+- Fix crop window get corrupted on `CropImageView` resize.
 
 *2.3.0*
 - Change required width/height behavior to support resizing (inside/fit/exact) see wiki for details.

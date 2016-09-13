@@ -1,7 +1,7 @@
 1. Include the library
 
  ```
- compile 'com.theartofdev.edmodo:android-image-cropper:2.2.+'
+ compile 'com.theartofdev.edmodo:android-image-cropper:2.3.+'
  ```
 
 2. Add `CropImageView` into your activity

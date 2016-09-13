@@ -5,7 +5,8 @@
 
 2. Add `CropImageActivity` into your AndroidManifest.xml
  ```xml
- <activity android:name="com.theartofdev.edmodo.cropper.CropImageActivity"/>
+<activity android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
+  android:theme="@style/Base.Theme.AppCompat"/> <!-- optional (needed if default theme has no action bar) -->
  ```
 
 3. Start `CropImageActivity` using builder pattern from your activity
@@ -31,7 +32,7 @@
  ```
 
 #### Fragment
-You can start the `CropImageActivity` from fragment and receive the result in the fragment `onActivityResult` method.  
+You can start the `CropImageActivity` from the fragment and receive the result in the fragment `onActivityResult` method.  
 Using AppCompat fragment is the best option that allows you to use direct start method:
 ```java
 CropImage.activity(imageUri)

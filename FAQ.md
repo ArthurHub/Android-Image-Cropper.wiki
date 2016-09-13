@@ -6,7 +6,7 @@ Set `cropFixAspectRatio` attribute to `true` and `cropAspectRatioX`, `cropAspect
 
 #### Why is the cropped image rectangular when I used oval crop shape?
 The resulting cropped image is always rectangular simply because bitmaps are.  
-Usually the oval shape is created during rendering of the image, there are many [solutions](https://github.com/hdodenhof/CircleImageView) for it.  
+Usually, the oval shape is created during rendering of the image, there are many [solutions](https://github.com/hdodenhof/CircleImageView) for it.  
 But if you do want the resulting image pixels to reflect the oval shape you can use `CropImage.toOvalBitmap(Bitmap)` helper method that does exactly that.
 
 #### There are no buttons on `CropImageActivity`
@@ -28,9 +28,6 @@ Use `pick_image_intent_chooser_title` string resource or `CropImage.getPickImage
 If you request `<uses-permission android:name="android.permission.CAMERA"/>` permission in the manifest then you must explicitly request `Manifest.permission.CAMERA` permissions at runtime.  
 See [["Pick image for cropping from Camera or Gallery"|Pick image for cropping from Camera or Gallery]] for sample code and [this issue](https://github.com/ArthurHub/Android-Image-Cropper/issues/71) for more details.
 
-#### Why is the cropped image in not the exact size I specified to `getCroppedImage(int reqWidth, int reqHeight)`
-The requested width/height is an optimization to down-sample the cropped part to specific size, it may and probably will not be the exact size, see [Loading Large Bitmaps Efficiently](http://developer.android.com/training/displaying-bitmaps/load-bitmap.html).
-
 #### Why image captured from Camera is blurred or low quality?
 You are probably using the thumbnail image.  
 You need to set the EXTRA_OUTPUT to a path and camera will save the full image to this path.  
@@ -38,4 +35,12 @@ You need to set the EXTRA_OUTPUT to a path and camera will save the full image t
 Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
 Uri outputFileUri = Uri.fromFile(new File(context.getExternalCacheDir().getPath(), "pickImageResult.jpeg"));
 intent.putExtra(MediaStore.EXTRA_OUTPUT, outputFileUri);
+```
+
+#### How can I limit the size of the cropped image?
+Use requested size parameters to resize the cropped image to the requested size.
+```java
+CropImage.activity(imageUri)
+  .setRequestedSize(500, 500, CropImageView.RequestSizeOptions.RESIZE_INSIDE)
+  .start(this);
 ```

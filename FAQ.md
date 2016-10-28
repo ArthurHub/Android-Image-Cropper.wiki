@@ -44,3 +44,11 @@ CropImage.activity(imageUri)
   .setRequestedSize(500, 500, CropImageView.RequestSizeOptions.RESIZE_INSIDE)
   .start(this);
 ```
+
+#### How do I use custom request code for Crop Activity?
+Get the intent and start it manually:
+```java
+Intent intent = CropImage.activity(imageUri)
+  .getIntent(getContext());
+startActivityForResult(intent, myCode);
+```

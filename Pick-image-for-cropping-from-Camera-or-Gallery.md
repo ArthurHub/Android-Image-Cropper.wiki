@@ -13,14 +13,24 @@
    android:theme="@style/Base.Theme.AppCompat"/> <!-- optional (needed if default theme has no action bar) -->
  ```
 
-3. **Start pick-image-chooser**
+3. **Start Crop Image Activity** 
+ ```java
+ private void startCropImageActivity() {
+   CropImage.activity()
+     .start(this);
+ }
+ ```
+
+### Call pick image chooser from your activity
+
+1. **Start pick-image-chooser**
  ```java
  public void onSelectImageClick(View view) {
    CropImage.startPickImageActivity(this);
  }
  ```
 
-4. **Handle onActivityResult**
+2. **Handle onActivityResult**
  ```java
  @Override
  @SuppressLint("NewApi")
@@ -42,7 +52,7 @@
  }
  ```
 
-5. **Handle onRequestPermissionsResult**
+3. **Handle onRequestPermissionsResult**
  ```java
 public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
   if (requestCode == CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE) {
@@ -56,13 +66,15 @@ public void onRequestPermissionsResult(int requestCode, String permissions[], in
 }
  ```
 
-6. **Start Crop Image Activity** 
+4. **Start Crop Image Activity** 
  ```java
  private void startCropImageActivity(Uri imageUri) {
    CropImage.activity(imageUri)
      .start(this);
  }
  ```
+
+## Details
 
 ### Start pick image chooser
 Create "chooser" intent using `Intent.createChooser` that will contains all the available Camera (`MediaStore.ACTION_IMAGE_CAPTURE`) and Gallery (`Intent.ACTION_GET_CONTENT`) activities on the device.  

@@ -1,3 +1,9 @@
+*2.4.1*
+- Fix instance state saved before any image loaded resulted in corrupted initial crop rectangle.
+- Fix corners of crop overlay offset for oval shape resulting in confusing UI (#256).
+- Fix support for negative rotation values for CropImageActivity.
+- Add `start` method that accepts `android.app.Fragment`, annotated with `@RequiresApi` 11
+
 *2.4.0*
 - Super simple crop activity quick start flow that handles URI and permissions (huge thanks to @adwiv)
 - Add image horizontal/vertical flipping during cropping (huge thanks to @tibbi).

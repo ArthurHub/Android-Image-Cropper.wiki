@@ -1,3 +1,6 @@
+*2.4.4*
+- Fix image exif (rotation) data not always extracted during image loading (thx @danikula).
+
 *2.4.3*
 - Adding option to omit camera intents on getPickImageChooserIntent (thx Hugo Rossi)
 - Portuguese Language localization (thx Hugo Rossi)

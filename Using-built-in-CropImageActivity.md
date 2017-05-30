@@ -1,6 +1,6 @@
 1. Include the library
  ```
- compile 'com.theartofdev.edmodo:android-image-cropper:2.3.+'
+ compile 'com.theartofdev.edmodo:android-image-cropper:2.4.+'
  ```
 
 2. Add `CropImageActivity` into your AndroidManifest.xml
@@ -11,9 +11,18 @@
 
 3. Start `CropImageActivity` using builder pattern from your activity
  ```java
+ // start picker to get image for cropping and then use the image in cropping activity
+ CropImage.activity()
+   .setGuidelines(CropImageView.Guidelines.ON)
+   .start(this);
+
+ // start cropping activity for pre-acquired image saved on the device
  CropImage.activity(imageUri)
-    .setGuidelines(CropImageView.Guidelines.ON)
-    .start(this);
+  .start(this);
+
+ // for fragment (DO NOT use `getActivity()`)
+ CropImage.activity()
+   .start(getContext(), this);
  ```
 
 4. Override `onActivityResult` method in your activity to get crop result
@@ -31,12 +40,20 @@
  }
  ```
 
+#### Custom request code
+If you need to customize request code for the activity you can get the intent from the builder and start the activity manually.
+```java
+Intent intent = CropImage.activity(imageUri)
+  .getIntent(getContext());
+startActivityForResult(intent, myRequestCode);
+```
+
 #### Fragment
 You can start the `CropImageActivity` from the fragment and receive the result in the fragment `onActivityResult` method.  
 Using AppCompat fragment is the best option that allows you to use direct start method:
 ```java
 CropImage.activity(imageUri)
-  .start(getContext(), this);
+  .start(getContext(), this); // (DO NOT use `getActivity()`)
 ```
 otherwise you can get the intent and start the activity manually:
 ```java

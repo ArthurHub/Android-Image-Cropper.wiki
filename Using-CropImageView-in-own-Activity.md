@@ -1,7 +1,7 @@
 1. Include the library
 
  ```
- compile 'com.theartofdev.edmodo:android-image-cropper:2.3.+'
+ compile 'com.theartofdev.edmodo:android-image-cropper:2.4.+'
  ```
 
 2. Add `CropImageView` into your activity
@@ -19,22 +19,24 @@
 3. Set image to crop
 
  ```java
- cropImageView.setImageBitmap(bitmap);
- // or
  cropImageView.setImageUriAsync(uri);
+ // or (prefer using uri for performance and better user experience)
+ cropImageView.setImageBitmap(bitmap);
  ```
 
 4. Get cropped image
 
  ```java
- Bitmap cropped = cropImageView.getCroppedImage();
- // or (must subscribe to async event using cropImageView.setOnGetCroppedImageCompleteListener(listener))
- cropImageView.setOnGetCroppedImageCompleteListener(new CropImageView.OnGetCroppedImageCompleteListener() {
-   @Override
-   public void onGetCroppedImageComplete(CropImageView view, Bitmap bitmap, Exception error) {
-   }
- });
+ // subscribe to async event using cropImageView.setOnCropImageCompleteListener(listener)
+ cropImageView.setOnCropImageCompleteListener(new CropImageView.OnCropImageCompleteListener() {
+    @Override
+    public void onCropImageComplete(CropImageView view, CropImageView.CropResult result) {
+    }
+  });
  cropImageView.getCroppedImageAsync();
+
+ // or
+ Bitmap cropped = cropImageView.getCroppedImage();
  ```
 
 #### You can modify programmatically by `CropImageView` methods:

@@ -1,3 +1,6 @@
+*2.4.5*
+- Fix undefined drawable in Android Studio 3.0 (thx @adrien-aubel)
+
 *2.4.4*
 - Fix image exif (rotation) data not always extracted during image loading (thx @danikula).
 

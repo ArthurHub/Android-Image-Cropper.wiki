@@ -1,3 +1,11 @@
+*2.4.7*
+- Fix toolbar menu crop icon sometimes appears with random icon (#305)
+- Use CharSequence instead of string for activity title (thx @KentHawkings) (#297)
+- Fix class not found exception on some Samsung devices (Huge thanks to @Vantablack) (#332)
+- Add original image dimensions to CropResult (Thanks @gazialankus) (#327)
+- Making the library JitPack-friendly (Thanks @gazialankus) (#325)
+- Allow a Fragment to call the startPickImageActivity help method in CropImage (Thanks @cdavietei) (#315)
+
 *2.4.5*
 - Fix undefined drawable in Android Studio 3.0 (thx @adrien-aubel)
 

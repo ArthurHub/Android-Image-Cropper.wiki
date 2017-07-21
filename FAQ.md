@@ -52,3 +52,12 @@ Intent intent = CropImage.activity(imageUri)
   .getIntent(getContext());
 startActivityForResult(intent, myCode);
 ```
+
+#### Changing `crop_image_menu_rotate_left` doesn't work
+Make sure you replaced all 4 dpi variations resources (hdpi, xhdpi, xxhdpi, xxhdpi) and rebuild the project.
+
+#### When I get cropped image it all shown black
+Your image may be too large and you are hitting max allowed texture size limitation ([example question](https://stackoverflow.com/questions/15313807/android-maximum-allowed-width-height-of-bitmap)).
+You can limit the size of the resulting cropped image, see [how-can-i-limit-the-size-of-the-cropped-image](https://github.com/ArthurHub/Android-Image-Cropper/wiki/FAQ#how-can-i-limit-the-size-of-the-cropped-image).
+
+

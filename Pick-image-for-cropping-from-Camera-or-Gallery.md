@@ -148,7 +148,7 @@ public void onRequestPermissionsResult(int requestCode, String permissions[], in
 ```
 
 ### Start image crop activity
-Finally you can start the crop activity, be it the built-in `CropImageActivity` or you custom activity using `CropImageView`.
+Finally you can start the crop activity, be it the built-in `CropImageActivity` or your custom activity using `CropImageView`.
 ```java
 private void startCropImageActivity(Uri imageUri) {
   CropImage.activity(imageUri)

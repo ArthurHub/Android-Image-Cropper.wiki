@@ -1,3 +1,12 @@
+*2.5.0*
+- Update to sdk v26
+- Update gradle plugin to 2.0
+- Update min sdk version to 14
+- Fix NPE in `getWholeImageRect`
+- Remove `crop_image_menu_crop` drawable support, replace with `setCropMenuCropButtonIcon` builder api.
+- Support setting crop button title via builder api.
+- Add string resource for "no permissions" toast.
+
 *2.4.7*
 - Fix toolbar menu crop icon sometimes appears with random icon (#305)
 - Use CharSequence instead of string for activity title (thx @KentHawkings) (#297)

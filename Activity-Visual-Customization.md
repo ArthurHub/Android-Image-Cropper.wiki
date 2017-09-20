@@ -55,6 +55,6 @@ Change rotation degrees by left/right buttons using `.setRotationDegrees(15)` ac
 
 ### Crop menu item
 *Default: "CROP"* Text  
-Override text using `crop_image_menu_crop` string resource.  
-Set icon using `crop_image_menu_crop` drawable resource, If added the crop menu item will use that icon and the text will appear as tooltip.  
+Override text using `crop_image_menu_crop` string resource or `setCropMenuCropButtonTitle()` activity builder method.  
+Set icon using `setCropMenuCropButtonIcon()` activity builder method, If set the crop menu item will use that icon and the text will appear as tooltip.  
 Modify icon color using `.setActivityMenuIconColor(Color.GREEN)` activity builder method.

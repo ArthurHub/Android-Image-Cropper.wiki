@@ -1,3 +1,7 @@
+*2.6.0*
+- Update to sdk v27 
+- Update to gradle v3
+
 *2.5.1*
 - Try solve manifest merger issue by adding `transitive` flag #405 (thx @j-garin)
 - Use thread pool executors for async image loading and cropping operations to prevent app hang if default executor is busy (thx @ruifcardoso)

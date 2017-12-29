@@ -45,7 +45,7 @@
        mCropImageUri = imageUri;
        requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},   CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE); 
      } else {
-       // no permissions required or already grunted, can start crop image activity
+       // no permissions required or already granted, can start crop image activity
        startCropImageActivity(imageUri);
      }
    }
@@ -115,7 +115,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
       mCropImageUri = imageUri;
       requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, CropImage.PICK_IMAGE_PERMISSIONS_REQUEST_CODE);
     } else {
-      // no permissions required or already grunted, can start crop image activity
+      // no permissions required or already granted, can start crop image activity
       startCropImageActivity(imageUri);
     }
   }

@@ -1,3 +1,9 @@
+*2.7.0*
+- Update gradle wrapper to 4.4
+- Update support library to 27.1.1 and set is statically! (thx @androideveloper)
+- Fix NPE in activity creation by tools (thx @unverbraucht)
+- More translations (thx @gwharvey, @dlackty, @JairoGeek, @shaymargolis)
+
 *2.6.0*
 - Update to sdk v27 
 - Update to gradle v3

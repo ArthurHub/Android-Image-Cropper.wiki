@@ -9,7 +9,7 @@
 - [[Limiting cropped image size by sampling.|Limiting cropped image size by sampling]]
 - [[Override loading progress UI.|Override loading progress UI]]
 
-### Customization's
+### Customizations
 - [[Visual Customization.|Visual Customization]]
 - [[Activity Visual Customization.|Activity Visual Customization]]
 

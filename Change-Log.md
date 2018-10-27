@@ -1,3 +1,9 @@
+*2.8.0*
+- Fix crash on Android O (thx @juliooa)
+- Update to support library to AndroidX (thx @mradzinski)
+- Handle failure when selecting non image file (thx @uncledoc)
+- More translations (thx @jkwiecien, @david-serrano)
+
 *2.7.0*
 - Update gradle wrapper to 4.4
 - Update support library to 27.1.1 and set is statically! (thx @androideveloper)

@@ -1,1 +1,1 @@
-tedywww
+why it not working with dataBinding ?

@@ -1,1 +1,1 @@
-why it not working with dataBinding ?
+why it not working with dataBinding ? It works in version 2.8.0!

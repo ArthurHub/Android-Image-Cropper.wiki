@@ -44,7 +44,7 @@
 CropImageView cropImageView = (CropImageView) findViewById(R.id.cropImageView);
 cropImageView.setAspectRatio(5, 10);
 cropImageView.setFixedAspectRatio(true);
-cropImageView.setGuidelines(1);
+cropImageView.setGuidelines(CropImageView.Guidelines.ON);
 cropImageView.setCropShape(CropImageView.CropShape.OVAL);
 cropImageView.setScaleType(CropImageView.ScaleType.FIT_CENTER);
 cropImageView.setAutoZoomEnabled(true);

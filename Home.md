@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 ### Start
 - [[Using built-in Crop Image Activity.|Using built-in CropImageActivity]]
 - [[Using Crop Image View in your custom Activity.|Using CropImageView in own Activity]]
